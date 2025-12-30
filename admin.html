@@ -1,0 +1,1051 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Admin - Chemistry Test Results</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #3949ab;
+            --success: #2e7d32;
+            --warning: #f57c00;
+            --danger: #c62828;
+            --light: #e8eaf6;
+            --dark: #0d47a1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .teacher-contact {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+        }
+        
+        .teacher-contact p {
+            margin: 8px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .login-section {
+            padding: 50px;
+            text-align: center;
+            display: block;
+        }
+        
+        .dashboard-section {
+            padding: 30px;
+            display: none;
+        }
+        
+        .login-box {
+            max-width: 400px;
+            margin: 0 auto;
+            background: var(--light);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-title {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary);
+        }
+        
+        .stat-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .controls {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, var(--success), #4caf50);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(to right, var(--warning), #ff9800);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(to right, var(--danger), #f44336);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .results-table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1400px;
+        }
+        
+        .results-table th {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+        }
+        
+        .results-table td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .results-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .score-badge {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-block;
+        }
+        
+        .excellent {
+            background: #e8f5e9;
+            color: var(--success);
+        }
+        
+        .good {
+            background: #e3f2fd;
+            color: var(--primary);
+        }
+        
+        .average {
+            background: #fff3e0;
+            color: var(--warning);
+        }
+        
+        .poor {
+            background: #ffebee;
+            color: var(--danger);
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+        }
+        
+        .export-section {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .export-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .success {
+            background: #e8f5e9;
+            color: var(--success);
+            border: 1px solid #c8e6c9;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: var(--danger);
+            border: 1px solid #ffcdd2;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .filters {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+        }
+        
+        .filter-group select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            min-width: 150px;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .results-table th,
+            .results-table td {
+                padding: 12px 10px;
+                font-size: 14px;
+            }
+            
+            .login-section, .dashboard-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Chemistry Test Results Dashboard</h1>
+            <h2>Bihar Board PYQ Series - Metals & Non-metals</h2>
+            
+            <div class="teacher-contact">
+                <p><i class="fas fa-user-tie"></i> Md Seraj Ahmad [TGT Math Teacher]</p>
+                <p><i class="fas fa-school"></i> ISLAMIA +2 High School Simri Bakhtiyarpur Saharsa</p>
+            </div>
+        </div>
+        
+        <!-- Login Section -->
+        <div class="login-section" id="loginSection">
+            <div class="login-box">
+                <h2 class="login-title"><i class="fas fa-lock"></i> Teacher Login</h2>
+                <div id="loginMessage" class="message" style="display: none;"></div>
+                
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password">
+                </div>
+                
+                <button class="login-btn" id="loginButton">
+                    <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                </button>
+                
+                <div style="margin-top: 20px; color: #666; font-size: 14px;">
+                    <p>Default login: username = "teacher", password = "1234"</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div class="dashboard-section" id="dashboardSection">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="stat-value" id="totalStudents">0</div>
+                    <p>Completed Chemistry Test</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Average Score</h3>
+                    <div class="stat-value" id="averageScore">0%</div>
+                    <p>Overall Performance</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Today's Tests</h3>
+                    <div class="stat-value" id="todaysTests">0</div>
+                    <p>Submitted Today</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Top Score</h3>
+                    <div class="stat-value" id="topScore">0/80</div>
+                    <p>Highest Score</p>
+                </div>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filterClass">Class</label>
+                    <select id="filterClass">
+                        <option value="all">All Classes</option>
+                        <option value="10">Class 10</option>
+                        <option value="9">Class 9</option>
+                        <option value="8">Class 8</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterScore">Performance</label>
+                    <select id="filterScore">
+                        <option value="all">All Scores</option>
+                        <option value="excellent">Excellent (64-80)</option>
+                        <option value="good">Good (48-63)</option>
+                        <option value="average">Average (32-47)</option>
+                        <option value="poor">Poor (0-31)</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filterDate">Date</label>
+                    <select id="filterDate">
+                        <option value="all">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search students by name, roll number, school...">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="refreshButton">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-success" id="sendAllButton">
+                        <i class="fab fa-whatsapp"></i> Send All
+                    </button>
+                    <button class="btn btn-warning" id="exportButton">
+                        <i class="fas fa-file-excel"></i> Export Excel
+                    </button>
+                    <button class="btn btn-danger" id="logoutButton">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+            
+            <div id="dashboardMessage" class="message" style="display: none;"></div>
+            
+            <div class="results-table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Roll No</th>
+                            <th>School</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Wrong Q</th>
+                            <th>Mobile</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <tr>
+                            <td colspan="11" class="empty-state">
+                                <i class="fas fa-flask"></i>
+                                <h3>No Test Results Yet</h3>
+                                <p>Students haven't taken the chemistry test yet</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="export-section">
+                <h3>Export Options</h3>
+                <div class="export-buttons">
+                    <button class="btn btn-primary" id="exportAllButton">
+                        <i class="fas fa-download"></i> Export All Data
+                    </button>
+                    <button class="btn btn-success" id="exportSummaryButton">
+                        <i class="fas fa-chart-bar"></i> Export Summary
+                    </button>
+                    <button class="btn btn-warning" id="exportContactsButton">
+                        <i class="fas fa-address-book"></i> Export Contacts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login credentials
+        const VALID_USERNAME = "teacher";
+        const VALID_PASSWORD = "1234";
+        
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('chemistryAdminLoggedIn') === 'true';
+            if (isLoggedIn) {
+                showDashboard();
+                loadResults();
+            }
+            
+            setupEventListeners();
+        });
+        
+        function setupEventListeners() {
+            // Login button
+            document.getElementById('loginButton').addEventListener('click', handleLogin);
+            
+            // Dashboard buttons
+            document.getElementById('refreshButton').addEventListener('click', function() {
+                loadResults();
+                showMessage('Data refreshed successfully!', 'success');
+            });
+            
+            document.getElementById('sendAllButton').addEventListener('click', sendAllResults);
+            document.getElementById('exportButton').addEventListener('click', exportToExcel);
+            document.getElementById('logoutButton').addEventListener('click', handleLogout);
+            
+            // Export buttons
+            document.getElementById('exportAllButton').addEventListener('click', exportAllData);
+            document.getElementById('exportSummaryButton').addEventListener('click', exportSummary);
+            document.getElementById('exportContactsButton').addEventListener('click', exportContacts);
+            
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', filterResults);
+            document.getElementById('filterClass').addEventListener('change', filterResults);
+            document.getElementById('filterScore').addEventListener('change', filterResults);
+            document.getElementById('filterDate').addEventListener('change', filterResults);
+            
+            // Allow pressing Enter to login
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+        }
+        
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('loginMessage');
+            
+            if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                localStorage.setItem('chemistryAdminLoggedIn', 'true');
+                showMessage('Login successful! Redirecting...', 'success');
+                setTimeout(() => {
+                    showDashboard();
+                    loadResults();
+                }, 1000);
+            } else {
+                showMessage('Invalid username or password! Try: teacher / 1234', 'error');
+            }
+            
+            function showMessage(text, type) {
+                messageDiv.textContent = text;
+                messageDiv.className = `message ${type}`;
+                messageDiv.style.display = 'block';
+                
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        function handleLogout() {
+            localStorage.removeItem('chemistryAdminLoggedIn');
+            showDashboardMessage('Logged out successfully!', 'success');
+            setTimeout(() => {
+                document.getElementById('dashboardSection').style.display = 'none';
+                document.getElementById('loginSection').style.display = 'block';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }, 1000);
+        }
+        
+        function showDashboard() {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+        }
+        
+        function showDashboardMessage(text, type) {
+            const messageDiv = document.getElementById('dashboardMessage');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 3000);
+        }
+        
+        function loadResults() {
+            // Try different localStorage keys (compatibility with student page)
+            let results = JSON.parse(localStorage.getItem('chemistryTestResults')) || 
+                         JSON.parse(localStorage.getItem('testResults')) || 
+                         [];
+            
+            console.log('Loaded results:', results.length);
+            
+            // Filter only completed tests
+            const completedTests = results.filter(result => 
+                result.status === 'completed' || 
+                (result.subject && result.subject.includes('Chemistry'))
+            );
+            
+            updateStats(completedTests);
+            displayResults(completedTests);
+        }
+        
+        function updateStats(tests) {
+            document.getElementById('totalStudents').textContent = tests.length;
+            
+            if (tests.length > 0) {
+                // Calculate average
+                const totalScore = tests.reduce((sum, test) => sum + (test.score || 0), 0);
+                const averageScore = (totalScore / tests.length).toFixed(1);
+                const averagePercentage = ((averageScore / 80) * 100).toFixed(1);
+                
+                document.getElementById('averageScore').textContent = `${averagePercentage}%`;
+                
+                // Find top score
+                const topScore = Math.max(...tests.map(test => test.score || 0));
+                document.getElementById('topScore').textContent = `${topScore}/80`;
+                
+                // Count today's tests
+                const today = new Date().toLocaleDateString();
+                const todaysTests = tests.filter(test => {
+                    const testDate = new Date(test.testCompleted || test.timestamp).toLocaleDateString();
+                    return testDate === today;
+                });
+                document.getElementById('todaysTests').textContent = todaysTests.length;
+            } else {
+                document.getElementById('averageScore').textContent = '0%';
+                document.getElementById('topScore').textContent = '0/80';
+                document.getElementById('todaysTests').textContent = '0';
+            }
+        }
+        
+        function displayResults(tests) {
+            const tbody = document.getElementById('resultsBody');
+            
+            if (tests.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="11" class="empty-state">
+                            <i class="fas fa-flask"></i>
+                            <h3>No Chemistry Test Results Yet</h3>
+                            <p>Students haven't taken the test yet. Results will appear here once they submit.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort by date (newest first)
+            tests.sort((a, b) => new Date(b.testCompleted || b.timestamp) - new Date(a.testCompleted || a.timestamp));
+            
+            let html = '';
+            
+            tests.forEach((test, index) => {
+                const score = test.score || 0;
+                const percentage = test.percentage || ((score / 80) * 100).toFixed(2);
+                const testDate = test.testCompleted ? 
+                    new Date(test.testCompleted).toLocaleDateString() : 
+                    new Date(test.timestamp).toLocaleDateString();
+                
+                let scoreClass = 'poor';
+                if (score >= 64) scoreClass = 'excellent';
+                else if (score >= 48) scoreClass = 'good';
+                else if (score >= 32) scoreClass = 'average';
+                
+                html += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${test.name || 'Unknown'}</strong></td>
+                        <td>${test.class || '10'}</td>
+                        <td>${test.rollNumber || 'N/A'}</td>
+                        <td>${test.school || 'N/A'}</td>
+                        <td><span class="score-badge ${scoreClass}">${score}/80</span></td>
+                        <td><strong>${percentage}%</strong></td>
+                        <td>${test.wrongQuestions || 'N/A'}</td>
+                        <td>${test.mobile || 'N/A'}</td>
+                        <td>${testDate}</td>
+                        <td>
+                            <button class="whatsapp-btn" onclick="sendResult('${test.mobile}', ${score}, '${test.name}', '${test.rollNumber}', '${test.school}', '${test.class}', '${percentage}', '${test.wrongQuestions || ''}', '${test.feedback || ''}')">
+                                <i class="fab fa-whatsapp"></i> Send
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+        
+        function filterResults() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const classFilter = document.getElementById('filterClass').value;
+            const scoreFilter = document.getElementById('filterScore').value;
+            const dateFilter = document.getElementById('filterDate').value;
+            
+            const rows = document.querySelectorAll('#resultsBody tr');
+            let visibleCount = 0;
+            
+            rows.forEach(row => {
+                if (row.cells.length < 11) return;
+                
+                const name = row.cells[1].textContent.toLowerCase();
+                const rollNo = row.cells[3].textContent.toLowerCase();
+                const school = row.cells[4].textContent.toLowerCase();
+                const studentClass = row.cells[2].textContent;
+                const scoreText = row.cells[5].textContent;
+                const score = parseInt(scoreText.split('/')[0]);
+                const date = row.cells[9].textContent;
+                
+                let showRow = true;
+                
+                // Search filter
+                if (searchTerm && !name.includes(searchTerm) && !rollNo.includes(searchTerm) && !school.includes(searchTerm)) {
+                    showRow = false;
+                }
+                
+                // Class filter
+                if (classFilter !== 'all' && !studentClass.includes(classFilter)) {
+                    showRow = false;
+                }
+                
+                // Score filter
+                if (scoreFilter !== 'all') {
+                    if (scoreFilter === 'excellent' && score < 64) showRow = false;
+                    else if (scoreFilter === 'good' && (score < 48 || score > 63)) showRow = false;
+                    else if (scoreFilter === 'average' && (score < 32 || score > 47)) showRow = false;
+                    else if (scoreFilter === 'poor' && score > 31) showRow = false;
+                }
+                
+                // Date filter
+                if (dateFilter !== 'all' && date) {
+                    const testDate = new Date(date);
+                    const today = new Date();
+                    
+                    if (dateFilter === 'today' && testDate.toLocaleDateString() !== today.toLocaleDateString()) {
+                        showRow = false;
+                    } else if (dateFilter === 'week') {
+                        const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        if (testDate < weekAgo) showRow = false;
+                    } else if (dateFilter === 'month') {
+                        const monthAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        if (testDate < monthAgo) showRow = false;
+                    }
+                }
+                
+                row.style.display = showRow ? '' : 'none';
+                if (showRow) visibleCount++;
+            });
+            
+            // Update count display
+            if (visibleCount === 0 && rows.length > 1) {
+                rows[0].innerHTML = `
+                    <td colspan="11" class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Matching Results</h3>
+                        <p>Try changing your search or filter criteria</p>
+                    </td>
+                `;
+                rows[0].style.display = '';
+            }
+        }
+        
+        function sendResult(mobile, score, name, rollNumber, school, studentClass, percentage, wrongQuestions, feedback) {
+            if (!mobile || mobile === 'N/A') {
+                showDashboardMessage('No mobile number available for this student', 'error');
+                return;
+            }
+            
+            let whatsappMessage = `*Chemistry Test Result*\n\n`;
+            whatsappMessage += `*Student:* ${name}\n`;
+            whatsappMessage += `*Roll No:* ${rollNumber}\n`;
+            whatsappMessage += `*Class:* ${studentClass}\n`;
+            whatsappMessage += `*School:* ${school}\n`;
+            whatsappMessage += `*Subject:* Science (Chemistry)\n`;
+            whatsappMessage += `*Chapter:* Metals and Non-metals\n`;
+            whatsappMessage += `*Score:* ${score}/80\n`;
+            whatsappMessage += `*Percentage:* ${percentage}%\n`;
+            
+            if (wrongQuestions && wrongQuestions !== 'N/A') {
+                whatsappMessage += `*Incorrect Questions:* ${wrongQuestions}\n`;
+            }
+            
+            if (feedback && feedback !== 'N/A') {
+                whatsappMessage += `*Feedback:* ${feedback}\n`;
+            }
+            
+            whatsappMessage += `\n────────────────────\n`;
+            whatsappMessage += `*From:* Md Seraj Ahmad [TGT Math Teacher]\n`;
+            whatsappMessage += `*School:* ISLAMIA +2 High School Simri Bakhtiyarpur Saharsa\n`;
+            whatsappMessage += `────────────────────\n`;
+            
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappURL = `https://wa.me/91${mobile}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            showDashboardMessage(`Opening WhatsApp for ${name}...`, 'success');
+        }
+        
+        function sendAllResults() {
+            // Get all results
+            let results = JSON.parse(localStorage.getItem('chemistryTestResults')) || 
+                         JSON.parse(localStorage.getItem('testResults')) || 
+                         [];
+            
+            const completedTests = results.filter(result => 
+                result.status === 'completed' || 
+                (result.subject && result.subject.includes('Chemistry'))
+            );
+            
+            if (completedTests.length === 0) {
+                showDashboardMessage('No test results to send!', 'error');
+                return;
+            }
+            
+            if (confirm(`Send results to ${completedTests.length} students via WhatsApp?`)) {
+                completedTests.forEach(test => {
+                    if (test.mobile && test.mobile !== 'N/A') {
+                        setTimeout(() => {
+                            sendResult(
+                                test.mobile,
+                                test.score || 0,
+                                test.name || 'Student',
+                                test.rollNumber || 'N/A',
+                                test.school || 'N/A',
+                                test.class || '10',
+                                test.percentage || '0',
+                                test.wrongQuestions || '',
+                                test.feedback || ''
+                            );
+                        }, 1000);
+                    }
+                });
+                
+                showDashboardMessage(`Started sending results to ${completedTests.length} students...`, 'success');
+            }
+        }
+        
+        function exportToExcel() {
+            let results = JSON.parse(localStorage.getItem('chemistryTestResults')) || 
+                         JSON.parse(localStorage.getItem('testResults')) || 
+                         [];
+            
+            const completedTests = results.filter(result => 
+                result.status === 'completed' || 
+                (result.subject && result.subject.includes('Chemistry'))
+            );
+            
+            if (completedTests.length === 0) {
+                showDashboardMessage('No data to export!', 'error');
+                return;
+            }
+            
+            // Create CSV content
+            let csvContent = "Name,Class,Roll No,School,Mobile,Score,Percentage,Wrong Questions,Feedback,Test Date\n";
+            
+            completedTests.forEach(test => {
+                const testDate = test.testCompleted ? 
+                    new Date(test.testCompleted).toLocaleDateString() : 
+                    new Date(test.timestamp).toLocaleDateString();
+                
+                csvContent += `"${test.name || ''}","${test.class || ''}","${test.rollNumber || ''}","${test.school || ''}",`;
+                csvContent += `"${test.mobile || ''}","${test.score || 0}/80","${test.percentage || '0'}%",`;
+                csvContent += `"${test.wrongQuestions || ''}","${test.feedback || ''}","${testDate}"\n`;
+            });
+            
+            // Create and download file
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Chemistry_Results_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showDashboardMessage(`Exported ${completedTests.length} records to CSV!`, 'success');
+        }
+        
+        function exportAllData() {
+            exportToExcel();
+        }
+        
+        function exportSummary() {
+            // Similar to exportToExcel but with summary statistics
+            exportToExcel();
+        }
+        
+        function exportContacts() {
+            let results = JSON.parse(localStorage.getItem('chemistryTestResults')) || 
+                         JSON.parse(localStorage.getItem('testResults')) || 
+                         [];
+            
+            const completedTests = results.filter(result => 
+                result.status === 'completed' || 
+                (result.subject && result.subject.includes('Chemistry'))
+            );
+            
+            if (completedTests.length === 0) {
+                showDashboardMessage('No contacts to export!', 'error');
+                return;
+            }
+            
+            let csvContent = "Name,Mobile,Class,Roll No,School,Score,Test Date\n";
+            
+            completedTests.forEach(test => {
+                const testDate = test.testCompleted ? 
+                    new Date(test.testCompleted).toLocaleDateString() : 
+                    new Date(test.timestamp).toLocaleDateString();
+                
+                csvContent += `"${test.name || ''}","${test.mobile || ''}","${test.class || ''}","${test.rollNumber || ''}","${test.school || ''}","${test.score || 0}/80","${testDate}"\n`;
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Chemistry_Contacts_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            showDashboardMessage(`Exported ${completedTests.length} contacts!`, 'success');
+        }
+        
+        // Make sendResult available globally for onclick events
+        window.sendResult = sendResult;
+    </script>
+</body>
+</html>
